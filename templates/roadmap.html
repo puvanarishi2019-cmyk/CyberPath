@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cybersecurity Roadmap | CyberPath</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .roadmap-container {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .roadmap-header, .topic-card {
+            background: var(--card, #202b40);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+        }
+
+        .topic-card h3 { margin-top: 0; }
+
+        .progress-track {
+            background: #555;
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            background: #38bdf8;
+            height: 100%;
+        }
+
+        .topic-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        .topic-meta span {
+            background: rgba(128,128,128,.2);
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        .complete-form { margin-top: 15px; }
+
+        .complete-form button {
+            padding: 10px 18px;
+            border: 0;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #38bdf8;
+            color: #102033;
+            font-weight: bold;
+        }
+
+        .completed-label { color: #22c55e; }
+
+        .resource-link {
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">CyberPath</div>
+    <a href="{{ url_for('home') }}">Home</a>
+</nav>
+
+<main class="roadmap-container">
+
+    <section class="roadmap-header">
+        <h1>{{ user.name }}'s Cybersecurity Roadmap</h1>
+        <p>Career Goal: {{ user.career_goal }}</p>
+        <p>Knowledge Level: {{ user.knowledge_level }}</p>
+
+        <h3>Overall Learning Progress: {{ progress }}%</h3>
+
+        <div class="progress-track">
+            <div class="progress-fill"
+                 style="width: {{ progress }}%;"></div>
+        </div>
+
+        <p>{{ completed_topics|length }} completed topics</p>
+    </section>
+
+    <h2>Your Recommended Learning Topics</h2>
+
+    {% for item in recommendations %}
+
+    <section class="topic-card">
+
+        <h3>{{ loop.index }}. {{ item.Topic }}</h3>
+
+        <div class="topic-meta">
+            <span>{{ item.Difficulty }}</span>
+            <span>{{ item.Required_Skill }}</span>
+            <span>{{ item.match_percentage }}% Match</span>
+        </div>
+
+        <p><strong>Career Path:</strong> {{ item.Career_Path }}</p>
+
+        {% if item.Resource %}
+            <p><strong>Learning Resource:</strong>
+                {{ item.Resource }}
+            </p>
+        {% endif %}
+
+        {% if item.Topic in completed_topics %}
+
+            <p class="completed-label">
+                ✓ Topic Completed
+            </p>
+
+            <form class="complete-form"
+                  method="POST"
+                  action="{{ url_for('complete') }}">
+                <input type="hidden" name="topic"
+                       value="{{ item.Topic }}">
+                <button type="submit">Undo Completion</button>
+            </form>
+
+        {% else %}
+
+            <form class="complete-form"
+                  method="POST"
+                  action="{{ url_for('complete') }}">
+                <input type="hidden" name="topic"
+                       value="{{ item.Topic }}">
+                <button type="submit">Mark as Completed</button>
+            </form>
+
+        {% endif %}
+
+    </section>
+
+    {% else %}
+        <p>No recommendations available yet.</p>
+    {% endfor %}
+
+</main>
+
+</body>
+</html>

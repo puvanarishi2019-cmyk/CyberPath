@@ -1,0 +1,10 @@
+Topic,Required_Skill,Difficulty,Career_Path,Resource
+Computer Networking,Networking,Beginner,All Paths,https://www.netacad.com/
+Linux Fundamentals,Linux,Beginner,All Paths,https://ubuntu.com/tutorials
+Python Programming,Python,Beginner,All Paths,https://www.python.org/about/gettingstarted/
+Cybersecurity Fundamentals,Basic Security,Beginner,All Paths,https://www.cisa.gov/
+Cryptography,Basic Security,Intermediate,Security Analyst,https://www.cloudflare.com/learning/ssl/what-is-encryption/
+Web Security,Web Development,Intermediate,Penetration Tester,https://portswigger.net/web-security
+Ethical Hacking,Networking,Intermediate,Penetration Tester,https://tryhackme.com/
+Security Operations Center (SOC),Networking,Intermediate,Security Analyst,https://www.coursera.org/
+Digital Forensics,Linux,Advanced,Digital Forensics Analyst,https://www.autopsy.com/

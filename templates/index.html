@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberPath | Cybersecurity Learning Platform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <span>🛡️</span> CyberPath
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="#careers">Explore Careers</a>
+
+            <a href="{{ url_for('profile') }}"
+               class="nav-button">
+                Get Started
+            </a>
+
+            <button id="themeToggle"
+                    class="theme-button"
+                    type="button">
+                ☀️ Light Mode
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="tagline">
+                YOUR CYBERSECURITY JOURNEY STARTS HERE
+            </span>
+
+            <h1>
+                Build Your Future in
+                <span>Cybersecurity</span>
+            </h1>
+
+            <p>
+                Discover your cybersecurity career path.
+                Learn essential skills and receive a personalized
+                learning roadmap powered by a hybrid recommendation system.
+            </p>
+
+            <a href="{{ url_for('profile') }}"
+               class="primary-button">
+                Generate My Roadmap →
+            </a>
+
+        </div>
+
+        <div class="hero-icon">
+            🛡️
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+
+    <section class="features">
+
+        <h2>Why Choose CyberPath?</h2>
+
+        <p class="section-description">
+            Everything you need to begin your cybersecurity journey.
+        </p>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Personalized Roadmap</h3>
+                <p>
+                    Get recommendations based on your
+                    skills, interests and career goals.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>Smart Recommendations</h3>
+                <p>
+                    Discover relevant topics using
+                    rule-based and machine-learning techniques.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Track Your Progress</h3>
+                <p>
+                    Monitor your completed topics
+                    and learning progress.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CAREER SECTION -->
+
+    <section class="careers" id="careers">
+
+        <h2>Explore Cybersecurity Careers</h2>
+
+        <div class="career-grid">
+
+            <div class="career-card">
+                <h3>🔐 Penetration Tester</h3>
+                <p>
+                    Identify security weaknesses
+                    and help protect digital systems.
+                </p>
+            </div>
+
+            <div class="career-card">
+                <h3>🛡️ Security Analyst</h3>
+                <p>
+                    Monitor networks and detect
+                    potential cybersecurity threats.
+                </p>
+            </div>
+
+            <div class="career-card">
+                <h3>🔎 Digital Forensics Analyst</h3>
+                <p>
+                    Investigate cyber incidents
+                    and analyse digital evidence.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>🛡️ CyberPath</h3>
+
+        <p>
+            Learn. Explore. Secure Your Future.
+        </p>
+
+        <p>
+            © 2026 CyberPath. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

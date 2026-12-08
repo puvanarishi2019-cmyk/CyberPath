@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | CyberPath</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .profile-container {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            background: var(--card-bg, #1e293b);
+        }
+        .profile-container h1 { margin-bottom: 10px; }
+        .profile-form label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+        .profile-form input[type="text"],
+        .profile-form input[type="number"],
+        .profile-form select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #64748b;
+            box-sizing: border-box;
+            background: var(--input-bg, #0f172a);
+            color: var(--text-color, white);
+        }
+        .skills-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .skills-list label {
+            margin: 0;
+            font-weight: normal;
+        }
+        .profile-form button {
+            margin-top: 25px;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #6366f1;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .profile-form button:hover { background: #4f46e5; }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}" class="logo">CyberPath</a>
+        <a href="{{ url_for('home') }}">Home</a>
+    </nav>
+
+    <main class="profile-container">
+        <h1>Create Your Profile</h1>
+        <p>Tell us about yourself to generate your personalized cybersecurity roadmap.</p>
+
+        {% if error %}
+            <p style="color: #ef4444;">{{ error }}</p>
+        {% endif %}
+
+        <form class="profile-form" method="POST"
+              action="{{ url_for('profile') }}">
+
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Enter your name" required>
+
+            <label for="career_goal">Choose Your Career Goal</label>
+            <select id="career_goal" name="career_goal" required>
+                {% for career in career_paths %}
+                    <option value="{{ career }}">{{ career }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="knowledge_level">Your Knowledge Level</label>
+            <select id="knowledge_level" name="knowledge_level" required>
+                {% for level in knowledge_levels %}
+                    <option value="{{ level }}">{{ level }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Skills You Already Know</label>
+            <div class="skills-list">
+                <label><input type="checkbox" name="existing_skills" value="Basic Security"> Basic Security</label>
+                <label><input type="checkbox" name="existing_skills" value="Linux"> Linux</label>
+                <label><input type="checkbox" name="existing_skills" value="Networking"> Networking</label>
+                <label><input type="checkbox" name="existing_skills" value="Python"> Python</label>
+                <label><input type="checkbox" name="existing_skills" value="Web Development"> Web Development</label>
+            </div>
+
+            <label for="daily_learning_hours">
+                Daily Learning Hours
+            </label>
+            <input type="number" id="daily_learning_hours"
+                   name="daily_learning_hours"
+                   min="1" max="12" value="2" required>
+
+            <button type="submit">Generate My Roadmap</button>
+        </form>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
